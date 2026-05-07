@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Code</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: black;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .frame {
+            width: 100vw;
+            height: 56.25vw;
+            max-height: 100vh;
+            max-width: 177.78vh;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.6s ease;
+        }
+
+        .box {
+            background-color: rgba(0,0,0,0.6);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 90%;
+            backdrop-filter: blur(6px);
+            z-index: 2;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        p {
+            margin-top: 15px;
+            line-height: 1.5;
+            min-height: 60px;
+        }
+
+        /* 💞 floating hearts */
+        .heart {
+            position: absolute;
+            color: pink;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="frame" id="bg">
+
+    <div class="box">
+        <h1>❤️ Love Code ❤️</h1>
+
+        <h2>Enter your name:</h2>
+
+        <input type="text" id="name">
+        <br>
+        <button onclick="checkName()">Submit</button>
+
+        <p id="output"></p>
+    </div>
+
+</div>
+
+<audio id="music">
+    <source id="musicSource" src="" type="audio/mpeg">
+</audio>
+
+<script>
+let music = document.getElementById("music");
+let source = document.getElementById("musicSource");
+let bg = document.getElementById("bg");
+let output = document.getElementById("output");
+
+function fadeAudio(targetSrc) {
+
+    // fade out
+    let fadeOut = setInterval(() => {
+        if (music.volume > 0.1) {
+            music.volume -= 0.1;
+        } else {
+            clearInterval(fadeOut);
+            music.pause();
+            music.currentTime = 0;
+
+            // switch song
+            source.src = targetSrc;
+            music.load();
+
+            music.volume = 0;
+            music.play();
+
+            // fade in
+            let fadeIn = setInterval(() => {
+                if (music.volume < 0.9) {
+                    music.volume += 0.1;
+                } else {
+                    music.volume = 1;
+                    clearInterval(fadeIn);
+                }
+            }, 100);
+        }
+    }, 100);
+}
+
+// ✍️ typing effect
+function typeText(text, i = 0) {
+    if (i < text.length) {
+        output.innerHTML += text.charAt(i);
+        setTimeout(() => typeText(text, i + 1), 25);
+    }
+}
+
+// 💞 hearts generator
+function spawnHearts() {
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+
+function checkName() {
+
+    let name = document.getElementById("name").value.toLowerCase();
+    output.innerHTML = "";
+
+    if (name == "anamika") {
+
+        bg.style.backgroundImage = "url('first.gif')";
+
+        let message =
+        "I love you Anamika ❤️\n\n" +
+        "Everywhere I go, everything I do,\n" +
+        "reminds me of you.\n\n" +
+        "I'm sorry for today,\n" +
+        "but I'm trying to become better,\n" +
+        "step by step ❤️";
+
+        typeText(message);
+
+        fadeAudio("yippie.mp3");
+        spawnHearts();
+
+    } else {
+
+        bg.style.backgroundImage = "url('3.webp')";
+
+        let message =
+        "Go fuck yourself 😅\nTry again.";
+
+        typeText(message);
+
+        fadeAudio("nono.mp3");
+    }
+}
+</script>
+
+</body>
+</html>e
